@@ -8,6 +8,8 @@
   <img alt="License: Proprietary" src="https://img.shields.io/badge/license-proprietary-3f3f46?style=flat-square">
 </p>
 
+<p align="center"><img src="docs/scan-pass.png" alt="SiteAudit showing a scan where all three checks pass" width="800"></p>
+
 ---
 
 SiteAudit loads a website in headless Chrome and checks it for three common EU compliance problems: Google Fonts tracking, missing legal pages and no mobile viewport. VibeCode Labs uses it to give local business owners a printed health check in under a minute, showing exactly what to fix on their site.
@@ -19,6 +21,16 @@ SiteAudit loads a website in headless Chrome and checks it for three common EU c
 - **Mobile check.** Confirms the page has a `<meta name="viewport">` tag.
 - **PDF reports.** Prints a black-on-white report with the URL, scan time and results, ready to hand to the owner.
 - **Headless Chrome scraping.** Puppeteer renders the page like a real browser, so links and fonts added by JavaScript are checked too.
+
+## How it works
+
+| Step | What happens |
+| :--- | :----------- |
+| **1. Enter URL** | The page posts the URL to `POST /api/scan`. The server rejects anything that isn't a public `http(s)` address. |
+| **2. Headless scan** | Puppeteer launches headless Chrome with a normal Chrome User-Agent, opens the page with `waitUntil: 'domcontentloaded'` (30 s limit), then waits up to 5 s more for JavaScript to finish. Every network request is logged, so Google Fonts loaded from CSS are caught too. |
+| **3. Get report** | cheerio parses the rendered HTML and runs the three checks, then Chrome is always closed. Bot-challenge pages and timeouts return an error instead of a false result. |
+
+<p align="center"><img src="docs/scan-risk.png" alt="SiteAudit flagging a missing privacy policy link" width="800"></p>
 
 ## Local setup
 

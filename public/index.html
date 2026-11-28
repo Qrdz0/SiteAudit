@@ -8,9 +8,9 @@
 <link href="https://fonts.bunny.net/css?family=ibm-plex-sans:400,500|ibm-plex-mono:400,500" rel="stylesheet">
 <style>
   :root {
-    --bg: #0f1012; --raised: #16171a; --raised-2: #1c1d21;
-    --line: rgba(232, 234, 237, .08);
-    --text: #e8eaed; --text-2: #a2a6ad; --muted: #6b6f76;
+    --bg: #09090b; --raised: #111113; --raised-2: #18181b;
+    --line: rgba(255, 255, 255, .1); --edge: #3f3f46;
+    --text: #ffffff; --text-2: #a3a3a3; --muted: #a3a3a3;
     --accent: #e3b341;
     --fail: #e5534b; --pass: #57ab5a;
     --mono: 'IBM Plex Mono', ui-monospace, monospace;
@@ -27,7 +27,7 @@
   .sub { color: var(--text-2); margin-bottom: 32px; }
 
   form { display: flex; gap: 8px; }
-  input { flex: 1; min-width: 0; height: 44px; padding: 0 16px; background: var(--raised); border: 1px solid var(--line); border-radius: 10px; color: var(--text); font: 400 14px var(--mono); transition: border-color .15s var(--ease); }
+  input { flex: 1; min-width: 0; height: 44px; padding: 0 16px; background: var(--raised); border: 1px solid var(--edge); border-radius: 10px; color: var(--text); font: 400 14px var(--mono); transition: border-color .15s var(--ease); }
   input::placeholder { color: var(--muted); }
   input:focus { outline: none; border-color: var(--accent); }
   button { height: 44px; padding: 0 20px; border: 0; border-radius: 10px; background: var(--text); color: var(--bg); font: 500 14px 'IBM Plex Sans', system-ui, sans-serif; cursor: pointer; transition: opacity .15s var(--ease), transform .1s var(--ease); }
