@@ -1,4 +1,5 @@
 const express = require('express');
+const cors = require('cors');
 const puppeteer = require('puppeteer');
 const cheerio = require('cheerio');
 const dns = require('dns').promises;
@@ -14,6 +15,9 @@ app.use(express.static(__dirname + '/public'));
 
 const LEGAL = /privacy policy|privacybeleid|terms of service|algemene voorwaarden/i;
 const FONTS = /fonts\.(googleapis|gstatic)\.com/;
+const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36';
+// A bot-challenge page would otherwise be scored as the real site and report false risks
+const CHALLENGE = /just a moment|attention required|access denied|verify you are human|security check/i;
 
 // SSRF: private, loopback, link-local, cloud metadata and reserved ranges
 const blocked = new net.BlockList();
@@ -39,7 +43,9 @@ function overLimit(ip) {
   return recent.length > PER_MIN;
 }
 
-app.post('/api/scan', async (req, res) => {
+const scanCors = cors({ origin: 'http://localhost:3001', methods: ['POST'] });
+app.options('/api/scan', scanCors);
+app.post('/api/scan', scanCors, async (req, res) => {
   let url;
   try {
     const raw = String(req.body.url || '').trim();
@@ -82,7 +88,11 @@ app.post('/api/scan', async (req, res) => {
       }
     });
 
-    await page.goto(url.href, { waitUntil: 'networkidle2', timeout: 30000 });
+    await page.setUserAgent(UA);
+    await page.goto(url.href, { waitUntil: 'domcontentloaded', timeout: 30000 });
+    // Give JS-rendered footers (legal links) a few seconds; streaming sites never go idle, so don't fail on it
+    await page.waitForNetworkIdle({ idleTime: 500, timeout: 5000 }).catch(() => {});
+    if (CHALLENGE.test(await page.title())) throw new Error('bot challenge');
     const html = await page.content();
     const $ = cheerio.load(html);
     res.json({
@@ -91,8 +101,8 @@ app.post('/api/scan', async (req, res) => {
       missingPrivacy: !$('a').toArray().some(a => LEGAL.test($(a).text())),
       missingViewport: $('head meta[name="viewport"]').length === 0,
     });
-  } catch (e) {
-    res.status(502).json({ error: e.name === 'TimeoutError' ? 'Timed out after 30s' : 'Could not load site' });
+  } catch {
+    res.status(502).json({ error: 'Could not scan this website. It might be blocking automated scanners or took too long to load.' });
   } finally {
     await browser?.close().catch(() => browser.process()?.kill('SIGKILL'));
     active--;

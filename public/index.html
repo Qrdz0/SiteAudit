@@ -51,6 +51,13 @@
   .error { margin-top: 16px; font: 400 13px var(--mono); color: var(--fail); }
   footer { margin-top: 24px; font: 400 12px var(--mono); color: var(--muted); }
 
+  .note { margin-top: 8px; font-size: 13px; color: var(--muted); }
+  .steps { list-style: none; padding: 0; margin-top: 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .steps li { display: block; padding: 20px; background: var(--raised); border: 1px solid var(--line); border-radius: 12px; }
+  .steps li + li { border-top: 1px solid var(--line); }
+  .steps .n { font: 400 12px var(--mono); color: var(--accent); }
+  .steps h2 { margin: 12px 0 4px; font-size: 15px; font-weight: 500; }
+  .steps p { font-size: 14px; color: var(--text-2); }
   .actions { margin-top: 16px; display: flex; justify-content: flex-end; }
   .actions[hidden], .print-only { display: none; }
   .secondary { background: var(--raised-2); color: var(--text); border: 1px solid var(--line); }
@@ -61,13 +68,14 @@
     :root { --text: #000; --text-2: #333; --muted: #555; --line: #ccc; --fail: #b00020; --pass: #1b6e20; }
     body { background: #fff; color: #000; min-height: 0; }
     main { max-width: none; padding: 0; }
-    form, .actions, .error, header.screen, footer.screen { display: none !important; }
+    form, .note, .steps, .actions, .error, header.screen, footer.screen { display: none !important; }
     .report { background: #fff; border: 1px solid #ccc; margin-top: 24px; break-inside: avoid; }
     .print-only { display: block; }
     .print-header { font-size: 18px; font-weight: 500; padding-bottom: 12px; margin-bottom: 24px; border-bottom: 2px solid #000; }
     .print-footer { margin-top: 32px; padding-top: 12px; border-top: 1px solid #ccc; font-size: 12px; color: #333; }
     h1 { font-size: 22px; }
   }
+  @media (max-width: 640px) { .steps { grid-template-columns: 1fr; } }
   @media (max-width: 520px) { form { flex-direction: column; } main { padding: 40px 16px; } }
 </style>
 </head>
@@ -76,13 +84,14 @@
 <main>
   <p class="print-only print-header">VibeCode Labs - Website Compliance Report</p>
   <header class="screen"><span class="logo">VibeCode Labs</span><span class="ver">v0.1</span></header>
-  <h1>Check a website for compliance risks</h1>
-  <p class="sub">Find out if your website is compliant with EU privacy laws.</p>
+  <h1>Automated Compliance Scanner</h1>
+  <p class="sub">Scan any website for GDPR risks, missing legal pages, and mobile failures in seconds.</p>
 
   <form id="f">
     <input id="url" type="text" inputmode="url" placeholder="bakkerijdevries.nl" aria-label="Website URL" required autocomplete="off">
     <button id="go">Scan website</button>
   </form>
+  <p class="note">Note: Sites with heavy Cloudflare protection (like Roblox) may block automated scanners.</p>
   <p class="error" id="err" role="alert"></p>
 
   <section class="report" id="report" hidden aria-live="polite">
@@ -92,6 +101,11 @@
   </section>
   <div class="actions" id="actions" hidden><button class="secondary" id="pdf" type="button">Download PDF report</button></div>
   <p class="print-only print-footer">Generated on <span id="gen"></span> by VibeCode Labs. Contact: hello@vibecodelabs.be</p>
+  <ol class="steps screen" aria-label="How it works">
+    <li><span class="n">01</span><h2>Enter URL</h2><p>Paste the website link</p></li>
+    <li><span class="n">02</span><h2>Headless Scan</h2><p>Our Puppeteer bot loads the site like a real user</p></li>
+    <li><span class="n">03</span><h2>Get Report</h2><p>Instantly see legal and mobile compliance risks</p></li>
+  </ol>
   <footer class="screen">Checks the fully rendered homepage</footer>
 </main>
 
