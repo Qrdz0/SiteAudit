@@ -1,6 +1,6 @@
 <h1 align="center">SiteAudit</h1>
 
-<p align="center">Automated GDPR & Mobile Compliance Scanner for Local Businesses</p>
+<p align="center">Automated GDPR & Mobile Compliance Risk Scanner for local businesses</p>
 
 <p align="center">
   <img alt="Node.js 18+" src="https://img.shields.io/badge/node-%3E%3D18-3f3f46?style=flat-square&logo=node.js&logoColor=white">
@@ -12,7 +12,7 @@
 
 ---
 
-SiteAudit loads a website in headless Chrome and checks it for three common EU compliance problems: Google Fonts tracking, missing legal pages and no mobile viewport. VibeCode Labs uses it to give local business owners a printed health check in under a minute, showing exactly what to fix on their site.
+SiteAudit is an automated GDPR & mobile compliance risk scanner. It loads a website in headless Chrome and checks it for three common EU compliance risks: Google Fonts tracking, missing legal pages and no mobile viewport. VibeCode Labs uses it to give local business owners a printed health check in under a minute, showing exactly what to fix on their site.
 
 > SiteAudit flags common risks. It does not certify that a site is GDPR compliant, and a clean scan is not legal advice. Cookies, analytics, forms and data processing are not checked.
 
@@ -22,6 +22,7 @@ SiteAudit loads a website in headless Chrome and checks it for three common EU c
 - **Legal check.** Looks for a Privacy Policy, Privacybeleid, Terms of Service or Algemene Voorwaarden link.
 - **Mobile check.** Confirms the page has a `<meta name="viewport">` tag.
 - **Printable report.** The **Download PDF report** button opens the browser's print dialog with a black-on-white layout (URL, scan time, results), so it can be saved as PDF and handed to the owner.
+- **No legal certification.** Every check flags a risk to look at. A passing scan does not mean the site is GDPR compliant.
 - **Headless Chrome scraping.** Puppeteer renders the page like a real browser, so links and fonts added by JavaScript are checked too.
 - **Abuse limits.** Rejects private, loopback and cloud metadata addresses (SSRF guard), rate-limits scans per IP and caps how many run at once.
 
